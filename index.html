@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letter for Therese</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #fceaff;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    .envelope {
+        width: 200px;
+        height: 140px;
+        background: #c77dff;
+        position: relative;
+        cursor: pointer;
+        transition: transform 0.5s ease;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .envelope::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        border-left: 100px solid transparent;
+        border-right: 100px solid transparent;
+        border-bottom: 70px solid #e0aaff;
+    }
+
+    .envelope.open {
+        transform: rotateX(180deg);
+    }
+
+    .message {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 1.5em;
+        font-weight: bold;
+        color: #7b2cbf;
+        opacity: 0;
+        transition: opacity 1s ease;
+    }
+
+    .show-message {
+        opacity: 1;
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 1.5em;
+        animation: floatUp 4s linear forwards;
+        color: purple;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-200px); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="envelope" id="envelope"></div>
+<div class="message" id="message">💜 I love you Therese 💜</div>
+
+<script>
+    const envelope = document.getElementById('envelope');
+    const message = document.getElementById('message');
+
+    envelope.addEventListener('click', () => {
+        envelope.classList.add('open');
+        setTimeout(() => {
+            message.classList.add('show-message');
+            createHearts();
+        }, 500);
+    });
+
+    function createHearts() {
+        for (let i = 0; i < 20; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '💜';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+    }
+</script>
+
+</body>
+</html>
